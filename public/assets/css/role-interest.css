@@ -54,8 +54,8 @@
 @media (max-width:640px){.ri-row{grid-template-columns:1fr}.ri-spacer{display:none}.ri-dl>div{grid-template-columns:1fr;gap:4px}.ri-next-steps{grid-template-columns:1fr}.ri-node .rg{width:72%;height:72%}.ri-banner{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.ri-bg .glow,.ri-d,.ri-fs,.ri-result,.ri-success-emblem,.ri-ring,.ri-orbit line{animation:none!important}.ri-node,.ri-chips span{transition:none}}
 /* new pattern: Orbit, Hearths with people in orbit */
-.pt-orbit{background-image:url(patterns/orbit-dark.svg);background-size:520px 520px;background-position:right top}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .pt-orbit{background-image:url(patterns/orbit-light.svg)}}
-:root[data-theme="light"] .pt-orbit{background-image:url(patterns/orbit-light.svg)}:root[data-theme="dark"] .pt-orbit{background-image:url(patterns/orbit-dark.svg)}
+.pt-orbit{background-image:url(../patterns/orbit-dark.svg);background-size:520px 520px;background-position:right top}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .pt-orbit{background-image:url(../patterns/orbit-light.svg)}}
+:root[data-theme="light"] .pt-orbit{background-image:url(../patterns/orbit-light.svg)}:root[data-theme="dark"] .pt-orbit{background-image:url(../patterns/orbit-dark.svg)}
 #ri-stage,#ri-card,.ri-node{scroll-margin-top:100px}
 .ri-nl[data-for=keeper]{top:calc(var(--y) - 12.4%)}

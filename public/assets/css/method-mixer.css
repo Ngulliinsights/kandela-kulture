@@ -57,7 +57,7 @@
 @media (prefers-reduced-motion:reduce){.mx-b,.mx-b::before,.mx-glyph,.mx-seg span,.mx-tl span,.mx-bal-f,.mx-bal-s,.mx-rs li,.mx-third .tl{animation:none!important;transition:none!important}}
 @media print{body *{visibility:hidden}.mx-card,.mx-card *{visibility:visible}.mx-card{position:absolute;left:0;top:0;width:100%;max-height:none;border:0;box-shadow:none;background:#fff;color:#000}.mx-ac,.mx-fine{display:none}.mx-rs time,.mx-rs .ph{color:#000}.mx-rs small,.mx-bal-head{color:#333}}
 /* new pattern: Score, two voices cross and a third forms at each crossing */
-.pt-score{background-image:url(patterns/score-dark.svg);background-size:600px 300px;background-position:0 40%}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .pt-score{background-image:url(patterns/score-light.svg)}}
-:root[data-theme="light"] .pt-score{background-image:url(patterns/score-light.svg)}:root[data-theme="dark"] .pt-score{background-image:url(patterns/score-dark.svg)}
+.pt-score{background-image:url(../patterns/score-dark.svg);background-size:600px 300px;background-position:0 40%}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .pt-score{background-image:url(../patterns/score-light.svg)}}
+:root[data-theme="light"] .pt-score{background-image:url(../patterns/score-light.svg)}:root[data-theme="dark"] .pt-score{background-image:url(../patterns/score-dark.svg)}
 #mx-app,#mx-score,.mx-move{scroll-margin-top:96px}

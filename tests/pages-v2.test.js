@@ -38,6 +38,16 @@ test('pattern files and the sprite exist for both colourways', () => each((p, h,
   const css = read('assets/' + PAGES[p][0]); assert.ok(css.includes(`patterns/${pat}-dark.svg`) && css.includes(`patterns/${pat}-light.svg`), p + ' css wires both');
   const sp = read('assets/roles.svg'); for (const id of ['rg-keeper', 'rg-lamplighter', 'rg-flame', 'rg-partner', 'rg-core']) assert.ok(sp.includes(`id="${id}"`), id);
 }));
+test('CSS relative URLs resolve from the CSS directory', () => {
+  for (const file of fs.readdirSync(path.join(PUB, 'assets/css')).filter(f => f.endsWith('.css'))) {
+    const css = read(`assets/css/${file}`);
+    for (const match of css.matchAll(/url\((['"]?)([^)'"]+)\1\)/g)) {
+      const url = match[2];
+      if (url.startsWith('#') || /^(?:data:|https?:|\/)/.test(url)) continue;
+      assert.ok(fs.existsSync(path.resolve(PUB, 'assets/css', url)), `${file}: missing ${url}`);
+    }
+  }
+});
 test('scripts parse, avoid eval and document.write, and respect reduced motion', () => each((p, h, [css, js]) => {
   const f = path.join(PUB, 'assets', js); assert.equal(spawnSync(process.execPath, ['--check', f]).status, 0, js + ' syntax');
   const s = read('assets/' + js); assert.ok(!/\beval\(|new Function|document\.write/.test(s), js); assert.match(s, /prefers-reduced-motion/, js + ' respects reduced motion where it animates in script');

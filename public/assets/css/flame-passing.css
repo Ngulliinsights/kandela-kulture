@@ -66,9 +66,9 @@
 @media (max-width:640px){.fp-tabs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(112px,1fr);overflow-x:auto;padding-bottom:6px}.fp-jn a{padding:8px 12px}.fp-node-n,.fp-node-c{min-width:86px;padding:7px 9px}.fp-node-n small,.fp-node-c small{display:none}}
 @media (prefers-reduced-motion:reduce){.fp-lin:not(.is-lit) .n2,.fp-pan,.fp-stamp.is-on{animation:none!important}.fp-req-b,.fp-ph,.fp-weeks li,.fp-node-c,.fp-meter .val,.fp-lin .thr{transition:none!important}}
 /* new pattern: Lineage, a thread that branches, each node lit from the one before */
-.pt-lineage{background-image:url(patterns/lineage-dark.svg);background-size:640px 400px;background-position:0 55%}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .pt-lineage{background-image:url(patterns/lineage-light.svg)}}
-:root[data-theme="light"] .pt-lineage{background-image:url(patterns/lineage-light.svg)}:root[data-theme="dark"] .pt-lineage{background-image:url(patterns/lineage-dark.svg)}
+.pt-lineage{background-image:url(../patterns/lineage-dark.svg);background-size:640px 400px;background-position:0 55%}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .pt-lineage{background-image:url(../patterns/lineage-light.svg)}}
+:root[data-theme="light"] .pt-lineage{background-image:url(../patterns/lineage-light.svg)}:root[data-theme="dark"] .pt-lineage{background-image:url(../patterns/lineage-dark.svg)}
 /* hero: keep the static lineage pattern clear of the live diagram, and give the three city nodes room */
 .hero>.bgp.pt-lineage{-webkit-mask-image:linear-gradient(90deg,transparent 56%,#000 94%),linear-gradient(180deg,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 56%,#000 94%),linear-gradient(180deg,#000 62%,transparent);mask-composite:intersect;background-position:right -60px top 0}
 .fp-lin{max-width:560px}.fp-map{aspect-ratio:320/280}
