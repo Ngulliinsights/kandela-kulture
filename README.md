@@ -36,7 +36,7 @@ Then point your domain at the Worker (Workers → kandela-kulture → Settings �
 
 Local Worker dev (uses local D1 via `--local`, no deploy needed): `npm run dev:worker`, then open http://localhost:8787.
 
-## The experimental layer (assets/creative.js)
+## The experimental layer (assets/js/creative.js)
 
 Progressive enhancement: the site works without it, and it respects reduced motion.
 
@@ -49,7 +49,7 @@ Progressive enhancement: the site works without it, and it respects reduced moti
 - **Passport:** tilts to touch, takes a stamp (Enter or Space works too).
 - **Page transitions:** native cross-document view transitions where supported.
 
-**Type and motion system** (`assets/style.css`): headings use Bricolage Grotesque with optical sizing, balanced wrapping and metric-matched fallbacks, so text does not jump when fonts load. Durations are tokens (`--t1` 140ms to `--t4` 760ms) with an expo-out easing (`--eo`). Content is never hidden without JavaScript. The menu opens as a circle of light from the button, with focus managed (Escape closes, focus returns). Page changes use native view transitions with a circular reveal from where you clicked (`assets/vt.js`, which must load before `app.js`).
+**Type and motion system** (`assets/css/style.css`): headings use Bricolage Grotesque with optical sizing, balanced wrapping and metric-matched fallbacks, so text does not jump when fonts load. Durations are tokens (`--t1` 140ms to `--t4` 760ms) with an expo-out easing (`--eo`). Content is never hidden without JavaScript. The menu opens as a circle of light from the button, with focus managed (Escape closes, focus returns). Page changes use native view transitions with a circular reveal from where you clicked (`assets/js/vt.js`, which must load before `app.js`).
 
 To switch it all off, remove the `creative.js` script tag. Optional runtime check: `npm i jsdom --no-save && node tests/optional/dom-runtime.js`.
 
@@ -79,7 +79,7 @@ Collect only first name, phone, optional needs. Consent is recorded per purpose 
 ## Before you go live
 
 1. Replace the sample gatherings and every "Sample" label.
-2. WhatsApp number lives in one place: `data-number` on the `assets/whatsapp.js` script tag in each page. `assets/whatsapp.js` wires all WhatsApp CTAs (page-aware prefilled messages), adds "Continue on WhatsApp instead" to the RSVP form, an office-hours note, and the `/api/wa-click` beacon that feeds the API volume trigger. Per-link overrides: `data-wa="off"`, `data-wa-text`, `data-wa-event`.
+2. WhatsApp number lives in one place: `data-number` on the `assets/js/whatsapp.js` script tag in each page. `assets/js/whatsapp.js` wires all WhatsApp CTAs (page-aware prefilled messages), adds "Continue on WhatsApp instead" to the RSVP form, an office-hours note, and the `/api/wa-click` beacon that feeds the API volume trigger. Per-link overrides: `data-wa="off"`, `data-wa-text`, `data-wa-event`.
 3. Set a real domain in `public/sitemap.xml` and `robots.txt`.
 4. Put the app behind HTTPS (a reverse proxy or host). Set `TRUST_PROXY=1` only if it sets `X-Forwarded-For`.
 5. Write the safeguarding policy, then replace the summary on `safety.html`.

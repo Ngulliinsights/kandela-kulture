@@ -2,7 +2,7 @@
  * No dependencies, no tracking, no cookies. CSP-safe: external file, no inline code or styles.
  *
  * INSTALL (every page, just before </body>):
- *   <script src="assets/whatsapp.js" data-number="0712 345 678" defer></script>
+ *   <script src="assets/js/whatsapp.js" data-number="0712 345 678" defer></script>
  * Optional attributes on that tag:
  *   data-events-url="/api/events"   treat dates in that JSON (array of {date:"YYYY-MM-DD"}) as "open" days
  *   data-beacon-url="/api/wa-click" send an anonymous click count (kind only) so the server can switch on API handling

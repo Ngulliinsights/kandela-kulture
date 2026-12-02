@@ -73,14 +73,14 @@ test('RSVP form is accessible: labels, required fields, honeypot hidden', () => 
 test('performance budgets', () => {
   const size = f => fs.statSync(path.join(PUB, f)).size;
   for (const p of pages) assert.ok(size(p) <= 60 * 1024, `${p} is ${size(p)} bytes`);
-  assert.ok(size('assets/style.css') <= 40 * 1024, 'css'); assert.ok(size('assets/app.js') <= 14 * 1024, 'app.js'); assert.ok(size('assets/creative.js') <= 16 * 1024, 'creative.js');
-  for (const f of ['assets/flame-passing.css', 'assets/method-mixer.css', 'assets/role-interest.css']) assert.ok(size(f) <= 10 * 1024, f);
+  assert.ok(size('assets/css/style.css') <= 40 * 1024, 'css'); assert.ok(size('assets/js/app.js') <= 14 * 1024, 'app.js'); assert.ok(size('assets/js/creative.js') <= 16 * 1024, 'creative.js');
+  for (const f of ['assets/css/flame-passing.css', 'assets/css/method-mixer.css', 'assets/css/role-interest.css']) assert.ok(size(f) <= 10 * 1024, f);
   const fonts = fs.readdirSync(path.join(PUB, 'assets/fonts')).filter(f => f.endsWith('.woff2')).filter(f => !/italic/.test(f)).reduce((a, f) => a + size('assets/fonts/' + f), 0); assert.ok(fonts <= 125 * 1024, 'fonts ' + fonts);
   for (const f of fs.readdirSync(path.join(PUB, 'assets/patterns'))) assert.ok(size('assets/patterns/' + f) <= 60 * 1024, f);
 });
 
 test('every pattern used has a rule and both theme files', () => {
-  const css = fs.readFileSync(path.join(PUB, 'assets/style.css'), 'utf8'); const used = new Set();
+  const css = fs.readFileSync(path.join(PUB, 'assets/css/style.css'), 'utf8'); const used = new Set();
   each((p, h) => { for (const m of h.matchAll(/class="bgp pt-([A-Za-z]+)/g)) used.add(m[1]); });
   assert.ok(used.size >= 6, 'patterns used: ' + [...used]);
   for (const n of used) { assert.ok(css.includes(`.pt-${n}{`), 'css ' + n); for (const t of ['dark', 'light']) assert.ok(fs.existsSync(path.join(PUB, `assets/patterns/${n}-${t}.svg`)), `${n}-${t}`); }
@@ -106,7 +106,7 @@ test('logo sprite has the three marks and the service worker never caches the AP
 });
 
 test('experimental layer: progressive, accessible, and safe', () => {
-  const c = read('assets/creative.js'), css = read('assets/style.css');
+  const c = read('assets/js/creative.js'), css = read('assets/css/style.css');
   assert.match(c, /prefers-reduced-motion:reduce/); assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\s*@view-transition\{navigation:none/);
   assert.ok(!/fetch\(|XMLHttpRequest|WebSocket|eval\(|new Function|innerHTML|document\.write/.test(c), 'no network, eval or innerHTML in creative.js');
   assert.match(c, /addEventListener\('click',\(\)=>\{on=!on;[^}]*new A\(\)/, 'audio is created only after a click');
@@ -120,7 +120,7 @@ test('experimental layer: progressive, accessible, and safe', () => {
 });
 
 test('typography and motion refinements', () => {
-  const css = read('assets/style.css'), app = read('assets/app.js'), cr = read('assets/creative.js');
+  const css = read('assets/css/style.css'), app = read('assets/js/app.js'), cr = read('assets/js/creative.js');
   assert.ok(!/filter:url\(/.test(css), 'no displacement filter on text'); assert.match(css, /font-optical-sizing:auto/); assert.match(css, /size-adjust:96\.1%/); assert.match(css, /size-adjust:103\.4%/);
   assert.match(css, /--eo:cubic-bezier\(\.16,1,\.3,1\)/); assert.match(css, /text-wrap:balance/); assert.match(css, /text-wrap:pretty/);
   assert.ok(!/(^|[},])\.rv\{[^}]*opacity:0/.test(css), 'content must not be hidden without JavaScript'); assert.match(css, /\.js \.rv:not\(\.gr\)/);
@@ -129,12 +129,12 @@ test('typography and motion refinements', () => {
   each((p, h) => {
     assert.match(h, /<div id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true" inert>/, p);
     assert.match(h, /id="mb" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"/, p);
-    assert.ok(h.indexOf('assets/vt.js') < h.indexOf('assets/app.js'), p + ': vt.js must load first');
+    assert.ok(h.indexOf('assets/js/vt.js') < h.indexOf('assets/js/app.js'), p + ': vt.js must load first');
   });
-  assert.ok(fs.statSync(path.join(PUB, 'assets/vt.js')).size <= 2048, 'vt.js budget');
+  assert.ok(fs.statSync(path.join(PUB, 'assets/js/vt.js')).size <= 2048, 'vt.js budget');
   assert.match(app, /let fired=false/); assert.match(app, /addEventListener\('scroll'/); assert.match(app, /classList\.add\('js'\)/); assert.match(app, /aria-expanded/); assert.match(app, /key==='Escape'/);
   assert.match(cr, /split\(' '\)\.forEach\(\(w,i,a\)=>\{const s=document\.createElement\('span'\);s\.className='lt'/, 'headlines animate by word, which keeps kerning');
-  assert.match(read('assets/vt.js'), /pagereveal/); assert.match(read('assets/vt.js'), /prefers-reduced-motion/);
+  assert.match(read('assets/js/vt.js'), /pagereveal/); assert.match(read('assets/js/vt.js'), /prefers-reduced-motion/);
 });
 
 test('role interest page is accessible and integrates with role-interest.js', () => {
@@ -158,9 +158,9 @@ test('role interest page is accessible and integrates with role-interest.js', ()
     assert.match(h, new RegExp(`class="role-card"[^>]*data-role="${role}"[^>]*role="radio"`));
   }
 
-  const js = read('assets/role-interest.js');
+  const js = read('assets/js/role-interest.js');
   assert.ok(!/eval\(|document\.write/.test(js), 'no eval or document.write in role-interest.js');
-  assert.ok(fs.statSync(path.join(PUB, 'assets/role-interest.js')).size <= 6 * 1024, 'role-interest.js budget');
+  assert.ok(fs.statSync(path.join(PUB, 'assets/js/role-interest.js')).size <= 6 * 1024, 'role-interest.js budget');
 });
 
 test('method in practice page and method-mixer integration', () => {
@@ -190,9 +190,9 @@ test('method in practice page and method-mixer integration', () => {
   assert.match(h, /id="mx-wa"/);
   assert.match(h, /id="mx-st"/);
 
-  const js = read('assets/method-mixer.js');
+  const js = read('assets/js/method-mixer.js');
   assert.ok(!/eval\(|innerHTML|document\.write/.test(js), 'no eval, innerHTML, or document.write in method-mixer.js');
-  assert.ok(fs.statSync(path.join(PUB, 'assets/method-mixer.js')).size <= 4 * 1024, 'method-mixer.js budget');
+  assert.ok(fs.statSync(path.join(PUB, 'assets/js/method-mixer.js')).size <= 4 * 1024, 'method-mixer.js budget');
 });
 
 test('flame passing ceremony structure, acts, and lineage links', () => {

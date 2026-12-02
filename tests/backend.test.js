@@ -170,7 +170,7 @@ test('static files: types, security headers, 404 page, extensionless URLs', asyn
     assert.match(home.headers.get('content-security-policy'), /default-src 'self'/); assert.equal(home.headers.get('x-content-type-options'), 'nosniff');
     assert.equal(home.headers.get('referrer-policy'), 'no-referrer'); assert.equal(home.headers.get('set-cookie'), null);
     assert.equal((await fetch(t.base + '/join')).status, 200);
-    assert.match((await fetch(t.base + '/assets/style.css')).headers.get('content-type'), /text\/css/);
+    assert.match((await fetch(t.base + '/assets/css/style.css')).headers.get('content-type'), /text\/css/);
     assert.equal((await fetch(t.base + '/assets/fonts/DMSans-var-latin.woff2')).headers.get('content-type'), 'font/woff2');
     const nf = await fetch(t.base + '/nope'); assert.equal(nf.status, 404); assert.match(await nf.text(), /Lost in the dark/);
     assert.equal((await fetch(t.base + '/', { method: 'POST' })).status, 405);
