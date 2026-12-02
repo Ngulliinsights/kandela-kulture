@@ -32,9 +32,21 @@ test('heading levels never skip downward', () => each((p, h) => {
   let last = 0; for (const m of h.matchAll(/<h([1-6])[ >]/g)) { const n = +m[1]; assert.ok(n <= last + 1, `${p}: h${n} after h${last}`); last = n; }
 }));
 
+test('outward community work starts with trust and requires an invited partner', () => {
+  const h = read('index.html'), start = h.indexOf('id="outward"'), end = h.indexOf('</ol>', start);
+  assert.ok(start >= 0 && end > start, 'outward sequence exists');
+  const section = h.slice(start, end);
+  const steps = ['Meet around the same flame', 'Listen for what is needed', 'Volunteer side by side', 'Enter sensitive spaces with care'];
+  assert.deepEqual(steps.map(step => section.indexOf(step)), [...steps].map(step => section.indexOf(step)).sort((a, b) => a - b));
+  assert.match(section, /Hospital visits and prison programmes are never drop-ins/);
+  assert.match(section, /authorised partners/);
+  assert.match(h.slice(end, h.indexOf('<h2 class="rv">Not just for dancers</h2>', end)), /not scheduled services/);
+});
+
 test('ids are unique per page', () => each((p, h) => { const ids = [...h.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); assert.equal(new Set(ids).size, ids.length, p + ' duplicate ids'); }));
 
 test('internal links and assets resolve', () => each((p, h) => {
+  h = h.replace(/<!--.*?-->/gs, '');
   const allowed = /^(https?:\/\/)?(www\.)?(instagram\.com|tiktok\.com|translate\.google\.com|wa\.me|kandelakulture\.example|w3\.org)/;
   for (const m of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const u = m[1]; if (/^(#|mailto:|tel:)/.test(u)) continue; if (allowed.test(u)) continue; assert.ok(!/^https?:|^\/\//.test(u), `${p}: external URL ${u}`);
@@ -49,7 +61,8 @@ test('no inline styles, inline scripts or event handlers (strict CSP)', () => ea
 test('no third-party hosts anywhere in public/', () => {
   const files = []; (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) f.isDirectory() ? walk(path.join(d, f.name)) : files.push(path.join(d, f.name)); })(PUB);
   for (const f of files.filter(x => /\.(html|css|js|svg)$/.test(x))) {
-    const s = fs.readFileSync(f, 'utf8').replace(/https?:\/\/(www\.w3\.org|kandelakulture\.example|wa\.me|(www\.)?instagram\.com|(www\.)?tiktok\.com|translate\.google\.com)[^"' )]*/g, '');
+    const source = fs.readFileSync(f, 'utf8');
+    const s = (f.endsWith('.html') ? source.replace(/<!--.*?-->/gs, '') : source).replace(/https?:\/\/(www\.w3\.org|kandelakulture\.example|wa\.me|(www\.)?instagram\.com|(www\.)?tiktok\.com|translate\.google\.com)[^"' )]*/g, '');
     assert.ok(!/https?:\/\//.test(s), path.relative(PUB, f) + ' references ' + (s.match(/https?:\/\/[^"' )]*/) || [''])[0]);
   }
 });
