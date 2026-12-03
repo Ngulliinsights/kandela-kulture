@@ -9,6 +9,9 @@
     "access": "Step-free, seating available, normal lighting",
     "host": "A Keeper",
     "cap": 30,
+    "format": "supper",
+    "audience": "mixed",
+    "audienceLabel": "Built so ages can mix",
     "sample": true,
     "line": "Take the long way. It’s where the real answers are."
   },
@@ -22,6 +25,10 @@
     "access": "Some lifting; seated tasks available",
     "host": "A Keeper",
     "cap": 20,
+    "format": "build",
+    "audience": "open",
+    "audienceLabel": "Open to everyone 18 and over",
+    "ageBand": "all",
     "sample": true,
     "line": "Build something together. Even a wobbly shelf holds a friendship up."
   }

@@ -199,7 +199,15 @@ export async function api(req, env, url, ctx) {
   if (p === '/api/health' && m === 'GET') return json({ ok: true });
   if (p === '/api/events' && m === 'GET') {
     const c = counts(await store.read(env, 'rsvps'));
-    return json(events().map(e => ({ id: e.id, title: e.title, date: e.date, time: e.time, spots: Math.max(0, left(e, c)) })));
+    return json(events().map(e => ({
+      id: e.id,
+      title: e.title,
+      date: e.date,
+      time: e.time,
+      spots: Math.max(0, left(e, c)),
+      audience: e.audience || 'open',
+      audienceLabel: e.audienceLabel || 'Open to everyone 18 and over',
+    })));
   }
   if (p === '/api/translate' && m === 'GET') {
     const l = clean(url.searchParams.get('lang'), 10);

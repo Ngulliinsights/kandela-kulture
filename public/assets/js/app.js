@@ -14,11 +14,12 @@ function initRoom(){const r=$('#room');if(!r)return;const R=5,C=12;r.innerHTML=A
 const ping=(j,q)=>document.dispatchEvent(new CustomEvent('kk:light',{detail:{col:j%C,k:q}}));
 function spread(i){if(rm){bs.forEach(b=>b.classList.add('on'));return}const seen=new Set([i]);let f=[i];bs[i].classList.add('on');ping(i,0);(function step(){const n=[];f.forEach(k=>{const x=k%C,y=(k/C)|0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const a=x+dx,c=y+dy;if(a<0||a>=C||c<0||c>=R)return;const j=c*C+a;if(!seen.has(j)){seen.add(j);n.push(j)}})});n.forEach((j,q)=>{bs[j].classList.add('on');ping(j,q)});f=n;if(n.length)setTimeout(step,130)})()}
 r.onclick=e=>{const b=e.target.closest('button');if(b)spread(bs.indexOf(b))};$('#rs').onclick=()=>bs.forEach(b=>b.classList.remove('on'))}
-function initForm(){const f=$('[data-rsvp]');if(!f)return;const out=$('#rsvp-out'),ok=$('#rsvp-ok');const q=new URLSearchParams(location.search);if(q.get('event')&&f.event)f.event.value=q.get('event');
+function initForm(){const f=$('[data-rsvp]');if(!f)return;const out=$('#rsvp-out'),ok=$('#rsvp-ok'),aud=$('#rsvp-aud');const q=new URLSearchParams(location.search);if(q.get('event')&&f.event)f.event.value=q.get('event');
+const EV_AUD={'supper-walk':'Built so ages can mix','build-day':'Open to everyone 18 and over'};fetch('/api/events').then(r=>r.ok?r.json():[]).then(ls=>{if(Array.isArray(ls))ls.forEach(e=>{if(e.id&&e.audienceLabel)EV_AUD[e.id]=e.audienceLabel})}).catch(()=>{});
 let savedEvent='',savedPhone='';
 f.addEventListener('submit',async e=>{e.preventDefault();out.textContent='';const d={event:f.event.value,name:f.name.value,phone:f.phone.value,needs:f.needs.value,website:f.website.value,age18:f.age18.checked,remind:f.remind.checked,future:f.future.checked};
 if(!d.age18){out.textContent='Please confirm you are 18 or older.';return}
-try{const r=await fetch('/api/rsvp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(r.ok){savedEvent=d.event;savedPhone=d.phone;f.hidden=true;ok.hidden=false;ok.setAttribute('tabindex','-1');ok.focus()}else out.textContent=j.error||'Please check the form.'}
+try{const r=await fetch('/api/rsvp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(r.ok){savedEvent=d.event;savedPhone=d.phone;const lb=EV_AUD[d.event]||'Open to everyone 18 and over';if(aud)aud.textContent='This gathering is '+lb[0].toLowerCase()+lb.slice(1)+'. You can leave at any time.';f.hidden=true;ok.hidden=false;ok.setAttribute('tabindex','-1');ok.focus()}else out.textContent=j.error||'Please check the form.'}
 // TODO(prelaunch:promise): Hand-written RSVP fallback commitment ("we’ll save your place by hand") in app.js
 catch(_){out.textContent='We couldn’t reach the server. Use the WhatsApp button instead, and we’ll save your place by hand.';const a=document.createElement('a');a.className='bt gh';a.href='https://wa.me/'+waNum()+'?text='+encodeURIComponent('Hi Kandela, I’d like to RSVP for a gathering.');a.target='_blank';a.rel='noopener';a.textContent='RSVP on WhatsApp';out.after(a)}});
 const cancelBtn=$('#cancel-btn');if(cancelBtn)cancelBtn.addEventListener('click',async()=>{if(!savedEvent||!savedPhone){out.textContent='No RSVP to cancel.';return}
@@ -72,19 +73,20 @@ function initLb(){
   });
 }
 function gallery(){
-  const g=$('#gal');if(!g||g.dataset.on)return;g.dataset.on=1;
-  const n=$('#gal-n');
+  const g=$('#gal')||$('#ev-list');if(!g||g.dataset.on)return;g.dataset.on=1;
+  const n=$('#gal-n'),em=$('#ev-empty'),isEv=g.id==='ev-list';
   $$('.chips [data-f]').forEach(b=>b.addEventListener('click',()=>{
     const f=b.dataset.f;
     $$('.chips [data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
     let c=0;
-    $$('figure',g).forEach(m=>{
+    $$(isEv?'.ev':'figure',g).forEach(m=>{
       const tags=(m.dataset.tags||'').split(' ');
       const ok=f==='all'||tags.includes(f);
       m.hidden=!ok;
       if(ok)c++;
     });
     if(n)n.textContent=c+' photo'+(c===1?'':'s');
+    if(em)em.hidden=c>0;
   }));
 }
 

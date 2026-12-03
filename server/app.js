@@ -223,7 +223,15 @@ function createApp(opts = {}) {
     if (p === '/api/health' && m === 'GET') return send(res, 200, { ok: true });
     if (p === '/api/events' && m === 'GET') {
       const c = counts(store.read('rsvps'));
-      return send(res, 200, events().map(e => ({ id: e.id, title: e.title, date: e.date, time: e.time, spots: Math.max(0, left(e, c)) })));
+      return send(res, 200, events().map(e => ({
+        id: e.id,
+        title: e.title,
+        date: e.date,
+        time: e.time,
+        spots: Math.max(0, left(e, c)),
+        audience: e.audience || 'open',
+        audienceLabel: e.audienceLabel || 'Open to everyone 18 and over',
+      })));
     }
     if (p === '/api/translate' && m === 'GET') {
       const l = clean(url.searchParams.get('lang'), 10);
