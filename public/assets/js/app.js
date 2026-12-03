@@ -19,10 +19,11 @@ let savedEvent='',savedPhone='';
 f.addEventListener('submit',async e=>{e.preventDefault();out.textContent='';const d={event:f.event.value,name:f.name.value,phone:f.phone.value,needs:f.needs.value,website:f.website.value,age18:f.age18.checked,remind:f.remind.checked,future:f.future.checked};
 if(!d.age18){out.textContent='Please confirm you are 18 or older.';return}
 try{const r=await fetch('/api/rsvp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(r.ok){savedEvent=d.event;savedPhone=d.phone;f.hidden=true;ok.hidden=false;ok.setAttribute('tabindex','-1');ok.focus()}else out.textContent=j.error||'Please check the form.'}
+// TODO(prelaunch:promise): Hand-written RSVP fallback commitment ("we’ll save your place by hand") in app.js
 catch(_){out.textContent='We couldn’t reach the server. Use the WhatsApp button instead, and we’ll save your place by hand.';const a=document.createElement('a');a.className='bt gh';a.href='https://wa.me/'+waNum()+'?text='+encodeURIComponent('Hi Kandela, I’d like to RSVP for a gathering.');a.target='_blank';a.rel='noopener';a.textContent='RSVP on WhatsApp';out.after(a)}});
 const cancelBtn=$('#cancel-btn');if(cancelBtn)cancelBtn.addEventListener('click',async()=>{if(!savedEvent||!savedPhone){out.textContent='No RSVP to cancel.';return}
 try{const r=await fetch('/api/cancel',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event:savedEvent,phone:savedPhone})});const j=await r.json();if(r.ok){ok.hidden=true;f.hidden=false;out.textContent='Your RSVP has been cancelled.';savedEvent='';savedPhone=''}else out.textContent=j.error||'Could not cancel.'}catch(_){out.textContent='We couldn’t reach the server.'}})}
-function initRoleForm(){const f=$('[data-role-interest]');if(!f)return;const out=$('#role-out'),ok=$('#role-ok');
+function initRoleForm(){const f=$('[data-role-interest]');if(!f||f.id==='ri-form')return;const out=$('#role-out'),ok=$('#role-ok');
 f.addEventListener('submit',async e=>{e.preventDefault();out.textContent='';const d={role:f.role.value,name:f.name.value,contact:f.contact.value,message:f.message.value};
 if(!d.role||!d.name||!d.contact){out.textContent='Please complete the required fields.';return}
 try{const r=await fetch('/api/role-interest',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(r.ok){f.hidden=true;ok.hidden=false;ok.setAttribute('tabindex','-1');ok.focus()}else out.textContent=j.error||'Please check the form.'}catch(_){out.textContent='We couldn’t reach the server. Try again later.'}})}
@@ -97,7 +98,7 @@ function initTranslate(){const dlg=$('#tr-dlg');if(!dlg||dlg.dataset.on)return;d
 const pathEl=$('#tr-path'),sel=$('#tr-sel'),form=$('#tr-form'),orig=$('#tr-orig'),x=$('#tr-close');
 const path=location.pathname.split('/').pop()||'index.html';
 if(pathEl)pathEl.textContent=path;
-function url(l){const c=encodeURIComponent(l||'sw');const live=location.protocol.startsWith('http')&&!/^(localhost|127\.0\.0\.1)/.test(location.hostname);const u=live?location.href:('https://kandelakulture.example/'+(path==='index.html'?'':path));return 'https://translate.google.com/translate?sl=auto&tl='+c+'&u='+encodeURIComponent(u)}
+function url(l){const c=encodeURIComponent(l||'sw');const p=location.pathname==='/index.html'?'/':location.pathname;const can=$('link[rel="canonical"]');const u=(can&&can.href)||(location.origin+p);return 'https://translate.google.com/translate?sl=auto&tl='+c+'&u='+encodeURIComponent(u)}
 function go(l){if(!l)return;try{localStorage.setItem('kk-lang',l)}catch(_){}window.open(url(l),'_blank','noopener,noreferrer');dlg.close()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tr-btn, a[href="#translate"]');if(!b)return;e.preventDefault();dlg.showModal();if(sel){try{const s=localStorage.getItem('kk-lang');if(s)sel.value=s}catch(_){}}});
 if(x)x.onclick=()=>dlg.close();

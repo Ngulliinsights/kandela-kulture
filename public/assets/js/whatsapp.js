@@ -33,6 +33,7 @@
 
   // ---- config (edit here; keep HINT in step with HOURS) ----
   const HOURS = { days: [1, 2, 3, 4, 5], from: 9, to: 18, tz: 'Africa/Nairobi' };
+  // TODO(prelaunch:promise): Office hours and next-working-day WhatsApp reply commitment ("Mon-Fri, 9:00-18:00 EAT, plus gathering days") in whatsapp.js
   const HINT = "We're away right now. Send your message and we'll reply on the next working day (Mon-Fri, 9:00-18:00 EAT, plus gathering days).";
   const HELLO = 'Hello Kandela Kulture, ';
   const MSG = Object.assign(Object.create(null), {

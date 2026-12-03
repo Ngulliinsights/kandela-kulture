@@ -32,6 +32,13 @@ const csvCell = v => {
 };
 const num = (v, d) => (v === undefined || v === '' || !Number.isFinite(Number(v))) ? d : Number(v);
 const sha = s => crypto.createHash('sha256').update(s).digest();
+function wranglerOrigin() {
+  try {
+    const raw = fs.readFileSync(path.join(__dirname, '..', 'wrangler.toml'), 'utf8');
+    return ((raw.match(/^\s*SITE_ORIGIN\s*=\s*"([^"]+)"/m) || [])[1] || '').replace(/\/+$/, '');
+  } catch { return ''; }
+}
+const escXml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 
 function createApp(opts = {}) {
   const env = process.env;
@@ -50,7 +57,7 @@ function createApp(opts = {}) {
     trustProxy: opts.trustProxy ?? env.TRUST_PROXY === '1',
     now: opts.now || (() => Date.now()),
     salt: salt || 'dev-salt-change-me',
-    siteOrigin: String(opts.siteOrigin || env.SITE_ORIGIN || 'https://kandelakulture.example').replace(/\/+$/, ''),
+    siteOrigin: String(opts.siteOrigin || env.SITE_ORIGIN || wranglerOrigin() || '').replace(/\/+$/, ''),
     servePrototypes: opts.servePrototypes ?? env.NODE_ENV !== 'production',
     log: opts.log ?? (env.NODE_ENV !== 'test'),
     // WhatsApp: off | link (free links only) | api (Cloud API handling always on) | auto (api handling switches on at the volume threshold)
@@ -362,6 +369,20 @@ function createApp(opts = {}) {
   }
   function serve(req, res, url) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed', 'text/plain', { allow: 'GET, HEAD' });
+    const origin = cfg.siteOrigin || `http://${req.headers.host || '127.0.0.1'}`;
+    if (url.pathname === '/sitemap.xml') {
+      const routes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'sitemap.json'), 'utf8'));
+      const xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + routes.map(r => `<url><loc>${escXml(origin + r.path)}</loc>${r.changefreq ? `<changefreq>${r.changefreq}</changefreq>` : ''}</url>`).join('')
+        + '</urlset>\n';
+      res.writeHead(200, { 'content-type': MIME['.xml'], 'cache-control': 'no-cache', ...SEC });
+      return req.method === 'HEAD' ? res.end() : res.end(xml);
+    }
+    if (url.pathname === '/robots.txt') {
+      const rb = `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`;
+      res.writeHead(200, { 'content-type': MIME['.txt'], 'cache-control': 'no-cache', ...SEC });
+      return req.method === 'HEAD' ? res.end() : res.end(rb);
+    }
     let rel; try { rel = decodeURIComponent(url.pathname); } catch { return send(res, 400, 'Bad request', 'text/plain'); }
     if (rel.includes('\0')) return send(res, 400, 'Bad request', 'text/plain');
     if (rel.endsWith('/')) rel += 'index.html';

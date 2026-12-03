@@ -30,12 +30,14 @@ test('health and events endpoints', async () => {
 });
 
 test('translate endpoint redirects to Google Translate with correct language and path', async () => {
+  const wrangler = fs.readFileSync(path.join(__dirname, '..', 'wrangler.toml'), 'utf8');
+  const siteOrigin = ((wrangler.match(/^\s*SITE_ORIGIN\s*=\s*"([^"]+)"/m) || [])[1] || '').replace(/\/+$/, '');
   const t = await boot(); try {
     const r = await fetch(t.base + '/api/translate?lang=sw&path=/gatherings.html', { redirect: 'manual' });
     assert.equal(r.status, 302);
     const loc = r.headers.get('location');
     assert.ok(loc.startsWith('https://translate.google.com/translate?sl=auto&tl=sw'));
-    assert.ok(loc.includes(encodeURIComponent('https://kandelakulture.example/gatherings.html')));
+    assert.ok(loc.includes(encodeURIComponent(`${siteOrigin}/gatherings.html`)));
 
     const def = await fetch(t.base + '/api/translate', { redirect: 'manual' });
     assert.equal(def.status, 302);

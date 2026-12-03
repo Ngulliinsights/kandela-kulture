@@ -18,14 +18,14 @@ export const SEC = {
 };
 const POST_ROUTES = new Set(['/api/rsvp', '/api/stop', '/api/enquiry', '/api/wa-click', '/api/cancel', '/api/role-interest']);
 
-export function makeCfg(env) {
+export function makeCfg(env, fallbackOrigin = '') {
   const waMode = env.WA_MODE || 'auto';
   return {
     adminToken: env.ADMIN_TOKEN || '',
     retentionDays: num(env.RETENTION_DAYS, 90),
     enquiryRetentionDays: num(env.ENQUIRY_RETENTION_DAYS, 0),
     rateLimit: num(env.RATE_LIMIT, 10),
-    siteOrigin: String(env.SITE_ORIGIN || 'https://kandelakulture.example').replace(/\/+$/, ''),
+    siteOrigin: String(env.SITE_ORIGIN || fallbackOrigin || '').replace(/\/+$/, ''),
     salt: env.HASH_SALT || 'dev-salt-change-me',
     wa: {
       mode: ['off', 'link', 'api', 'auto'].includes(waMode) ? waMode : 'auto',
@@ -192,7 +192,7 @@ async function erase(env, cfg, phone) {
 
 // ---------- API ----------
 export async function api(req, env, url, ctx) {
-  const cfg = makeCfg(env);
+  const cfg = makeCfg(env, url.origin);
   const p = url.pathname, m = req.method;
   const wa = createWhatsApp({ env, cfg, events, registerRsvp, consent, consentState, makeLimiter, clean });
 
@@ -206,7 +206,8 @@ export async function api(req, env, url, ctx) {
     const lang = /^[a-zA-Z]{2,3}(-[a-zA-Z]{2,4})?$/.test(l) ? l : 'sw';
     const tp = clean(url.searchParams.get('path'), 200) || '/';
     const norm = tp.startsWith('/') ? tp : '/' + tp;
-    const target = cfg.siteOrigin + (norm === '/index.html' ? '/' : norm);
+    const cleanPath = norm === '/index.html' ? '/' : norm.replace(/\.html$/i, '');
+    const target = cfg.siteOrigin + cleanPath;
     return text('', 302, 'text/plain', { location: 'https://translate.google.com/translate?sl=auto&tl=' + encodeURIComponent(lang) + '&u=' + encodeURIComponent(target) });
   }
   if (p === '/api/wa/webhook') {

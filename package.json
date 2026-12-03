@@ -10,6 +10,7 @@
     "start": "node server/start.js",
     "test": "node --test",
     "purge": "node scripts/purge.js",
+    "launch-check": "node scripts/launch-check.mjs",
     "dev:worker": "wrangler dev",
     "deploy": "wrangler deploy",
     "tail": "wrangler tail"

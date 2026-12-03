@@ -19,8 +19,9 @@ $('#ri-orbit').addEventListener('keydown',e=>{const i=nodes.indexOf(document.act
   if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%nodes.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i-1+nodes.length)%nodes.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=nodes.length-1;
   if(j>=0){e.preventDefault();setRole(nodes[j].dataset.role,{focus:true})}});
 /* finder */
-const fq=$('#ri-find');
+const fq=$('#ri-find'),prog=$('#ri-prog');
 if(fq)fq.addEventListener('change',()=>{const tally={};let n=0;['q1','q2','q3'].forEach(q=>{const c=$(`input[name="${q}"]:checked`,fq);if(c){n++;tally[c.value]=(tally[c.value]||0)+(q==='q1'?1.1:1)}});
+  if(prog){prog.hidden=n===0;prog.textContent=n?`Answered ${n} of 3`:''}
   const res=$('#ri-result');if(n<3){res.hidden=true;return}
   const best=Object.keys(tally).sort((a,b)=>tally[b]-tally[a])[0];res.hidden=false;$('#ri-result-n').textContent=ROLES[best].name;$('#ri-result-b').onclick=()=>setRole(best,{focus:true})});
 /* form */
@@ -51,6 +52,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(!role){say('Pick 
     if([404,405,501].includes(r.status)){r=await post('/api/enquiry',{kind:ROLES[role].kind,name:p.name,contact:p.contact,message:`Role interest: ${summary}`,org:details.org||''})}
     if(r.ok){success(p.name);return}
     let j={};try{j=await r.json()}catch(_){}say(j.error||'Something went wrong. Please check the form and try again.',true)}
+  // TODO(prelaunch:promise): Hand-written reply commitment ("we'll note your interest by hand") in role-interest.js
   catch(_){say('',true,`We couldn't reach the server. ${waFallback(`Hi Kandela, I'd like to be a ${ROLES[role].name}. ${summary}`)}, and we'll note your interest by hand.`)}
   submit.disabled=false;submit.textContent='Send my note'});
 ['input','change'].forEach(ev=>form.addEventListener(ev,e=>{const t=e.target;if(t.getAttribute&&t.getAttribute('aria-invalid')){if(t.id==='f-name'&&t.value.trim().length>=2)setErr('e-name','',t);if(t.id==='f-contact'&&normContact(t.value))setErr('e-contact','',t);if(t.id==='f-consent'&&t.checked)setErr('e-consent','',t);if(t.id==='p-org'&&t.value.trim())setErr('e-org','',t)}}));
