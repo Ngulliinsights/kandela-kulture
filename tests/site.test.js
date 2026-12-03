@@ -19,6 +19,12 @@ test('every page has the essentials', () => each((p, h) => {
 
 test('titles are unique', () => { const t = pages.map(p => read(p).match(/<title>([^<]*)<\/title>/)[1]); assert.equal(new Set(t).size, t.length); });
 
+test('every footer routes to the role-interest page', () => each((p, h) => {
+  const footer = h.slice(h.indexOf('<footer>'), h.indexOf('</footer>'));
+  assert.match(footer, /<a href="role-interest\.html">Bring your spark<\/a>/, p);
+  assert.match(footer, /<a href="sitemap\.xml">Sitemap<\/a>/, p);
+}));
+
 test('tags are balanced on every page', () => each((p, h) => {
   const body = h.replace(/<!--.*?-->/gs, '').replace(/<(script|style)[^>]*>.*?<\/\1>/gs, ''); const st = [];
   for (const m of body.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9]*)([^>]*?)(\/?)>/g)) {
