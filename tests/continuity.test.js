@@ -171,11 +171,11 @@ test('approved logo-explanation removals and About C1 heading hierarchy', () => 
   assert.ok(manifesto.includes('Candela is the measure of light: how brightly a flame burns, and in which direction.'));
   assert.ok(!/bent it with a K|gave it a heartbeat/i.test(manifesto));
   for (const line of [
-    'Familiarity fades as crowds grow. We add a second room beside the dancefloor and the workplace so people can build something lasting across repeated meetings.',
-    'We welcome people at the door, leave the dancefloor for dancing, and follow up only when asked.',
-    'A shared room opens the door without tying anyone in. You opt in when you want follow-up, leave whenever you like, and stop messages with one reply.',
-    'Every gathering is for adults 18 and over. Some bring different ages together and some gather a similar stage of life, and each invitation says who it suits.',
-    'Depth takes time, and a low-pressure setting speeds it up. Regular, small meetings give familiarity room to deepen.',
+    'As the crowd grows, we make a fireside beyond the dancefloor and the workplace, where a new face can become a familiar one, and a familiar one something lasting.',
+    'The floor is for losing yourself. The fireside is for finding each other.',
+    'Say yes to hearing from us and we’ll keep you close. One reply ends the messages.',
+    'For adults 18 and over. Some fires mix the ages, some gather one season of life. Each invitation says who it suits.',
+    'Small circles, regular nights. Depth takes its time.',
   ]) {
     assert.ok(manifesto.includes(line), `public/manifesto.html missing merged principle: ${line}`);
     assert.ok(!line.includes('\u2014'));
