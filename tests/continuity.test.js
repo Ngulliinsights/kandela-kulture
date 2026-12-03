@@ -171,22 +171,22 @@ test('approved logo-explanation removals and About C1 heading hierarchy', () => 
   assert.ok(manifesto.includes('Candela is the measure of light: how brightly a flame burns, and in which direction.'));
   assert.ok(!/bent it with a K|gave it a heartbeat/i.test(manifesto));
   for (const line of [
-    'Familiarity fades as crowds grow. We build a second room beside the dancefloor and the workplace, chosen on purpose, so depth has time to grow in a rhythm rather than a single night.',
-    'People who come to dance to be left alone stay undisturbed: we invite once at the door, stay off the floor, and follow up only when asked.',
-    'A shared room is a seed, never an obligation. Follow-up is opt-in, leaving is easy, and every message has a way to stop.',
-    'Everyone is 18 or over. Some gatherings mix ages and some suit a similar stage of life, and nobody is asked their age.',
-    'Depth takes time, and a low-pressure setting speeds it up. Regular, small meetings build what a single away-day cannot.',
+    'Familiarity fades as crowds grow. We add a second room beside the dancefloor and the workplace so people can build something lasting across repeated meetings.',
+    'We welcome people at the door, leave the dancefloor for dancing, and follow up only when asked.',
+    'A shared room opens the door without tying anyone in. You opt in when you want follow-up, leave whenever you like, and stop messages with one reply.',
+    'Every gathering is for adults 18 and over. Some bring different ages together and some gather a similar stage of life, and each invitation says who it suits.',
+    'Depth takes time, and a low-pressure setting speeds it up. Regular, small meetings give familiarity room to deepen.',
   ]) {
     assert.ok(manifesto.includes(line), `public/manifesto.html missing merged principle: ${line}`);
     assert.ok(!line.includes('\u2014'));
   }
 
   const manifestoDoc = read('docs/Kandela_Kulture_Manifesto_Final.md');
-  assert.ok(!/bent it with a K|gave it a heartbeat|when their guard is down/i.test(manifestoDoc));
+  assert.ok(!/bent it with a K|gave it a heartbeat|when their guard is down|gatekeeping/i.test(manifestoDoc));
   assert.ok((manifestoDoc.match(/low-pressure/gi) || []).length <= 1);
   assert.ok((manifestoDoc.match(/guards?\s+come\s+down/gi) || []).length <= 1);
-  assert.ok(manifestoDoc.includes('Open 18+ rooms without gatekeeping by age.'));
-  assert.ok(manifestoDoc.includes('Leave the first room intact.'));
+  assert.ok(manifestoDoc.includes('Open rooms for adults 18 and over.'));
+  assert.ok(manifestoDoc.includes('Build beside the first room.'));
   assert.ok(!fs.existsSync(path.join(ROOT, 'docs', 'Continuity across contexts refined brief and copy bank (v2).md')), 'temporary Continuity dev doc removed after merge');
 });
 

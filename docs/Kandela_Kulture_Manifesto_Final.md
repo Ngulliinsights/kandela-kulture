@@ -16,15 +16,15 @@ A relationship that lives in one room is fragile. When the job, the team or the 
 
 Small groups feel like home by accident. As groups grow and moments get faster, familiarity fades unless another room is chosen on purpose.
 
-Dance showed us this most clearly. Dance communities build deep trust, week after week, and almost none of it ever leaves the floor. At the same time, many people come to a dancefloor simply to let go and be left alone, and that is a complete reason to be there.
+Dance showed us this most clearly. Dance communities build deep trust, week after week, and almost none of it ever leaves the floor. Many people come to dance simply to let go and have the floor to themselves, and our work leaves that space as it is.
 
 ## What we do
 
 **People get to know each other in two ways: face to face, and side by side.** Most groups only get one. So we give them the other.
 
-We leave the dancefloor and the workplace as they are. The second room sits beside them, chosen on purpose. Hosts do not work the dancefloor or ask for contact details in someone's moment of release, and follow-up happens only when someone asks for it.<!-- TODO(owner: OWNER-1, OWNER-3): confirm no dancefloor approach rule and opt-in follow-up mechanics -->
+The dancefloor stays for dancing and the workplace stays for work. We add a second room beside them, chosen on purpose. Hosts greet guests at the door, invite once, and follow up only when asked.<!-- TODO(owner: OWNER-1, OWNER-3): confirm no dancefloor approach rule and opt-in follow-up mechanics -->
 
-Everyone at a gathering is 18 or over. A dance community already holds many ages, and we build on that: some rooms are built so ages can mix, and others are shaped for a similar stage of life. Each event states who it suits, and nobody is asked how old they are.<!-- TODO(owner: OWNER-2): confirm peers gatherings, plain-words stage labels, and 18+ confirmation without asking age -->
+Every gathering welcomes adults aged 18 and over. Dance communities hold a wide range of ages, and we treat that mix as a strength: some gatherings bring different ages together and others suit a similar stage of life, with each invitation stating who it suits.<!-- TODO(owner: OWNER-2): confirm peers gatherings, plain-words stage labels, and 18+ confirmation without asking age -->
 
 If your people meet face to face, we organise something side by side. If they work or dance side by side, we make time face to face. Then something new happens. What you do together becomes a third context: a story, a running joke, a shared effort that belongs to your group and to no one else.
 
@@ -73,20 +73,20 @@ Every local community is a **Hearth**, lit from another by passing a flame from 
 
 **Credit is generosity.** Everyone who contributes, in any discipline, is named and fairly paid.
 
-**Leave the first room intact.** A shared room leaves a first impression as a seed, never an obligation.
+**Build beside the first room.** A shared evening leaves a first impression that people can pick up together later if both want to.
 
-**Depth takes time.** A low-pressure room speeds it up so job titles matter less, and regular small meetings build what a single away-day cannot.
+**Depth takes time.** A low-pressure setting gives people room to ease past job titles, and regular small meetings build familiarity across contexts.
 
 ## What we promise
 
 1. **Fun that leaves something behind:** a skill, a ritual or a toolkit.
 2. **Members are never the product.** Contact details are never sold or shared.
-3. **Consent first,** for photos, for data and for taking part. Hosts welcome people at the door rather than the floor, invite once and accept the first no, stay off dancefloors when guests come only to dance, contact members only on explicit opt-in with a clear way to stop, and respect every answer on leaving or photos.<!-- TODO(owner: OWNER-1, OWNER-3): confirm floor boundary, invite-once conduct, and opt-in/STOP mechanics -->
+3. **Consent first,** for photos, for data and for taking part. Hosts greet guests at the door, invite once and accept the first no, contact people only when they opt in with a clear way to stop, and respect every answer on leaving or photos.<!-- TODO(owner: OWNER-1, OWNER-3): confirm floor boundary, invite-once conduct, and opt-in/STOP mechanics -->
 4. **Real skills from the right people.** Anything risky is taught only by accredited providers.
 5. **Everyone credited and fairly paid.**
 6. **We say only what we know.** We report what we learn, including what doesn't work. Where we are still testing an idea, such as whether a rhythm beats a retreat, we say so.
 7. **We give the method away carefully.** It is written down so it can outgrow us.
-8. **Open 18+ rooms without gatekeeping by age.** Each event says clearly who it suits, nobody is asked their age or excluded for it, and every room names a contact guests can speak to on the night or afterwards.<!-- TODO(owner: OWNER-2, OWNER-4): confirm 18+ age-group policy wording and named reporting contact -->
+8. **Open rooms for adults 18 and over.** Gatherings bring ages together or suit a similar stage of life by design rather than by checking ages at a door, and every room names a contact guests can speak to on the night or afterwards.<!-- TODO(owner: OWNER-2, OWNER-4): confirm 18+ age-group policy wording and named reporting contact -->
 
 ## How it grows
 
