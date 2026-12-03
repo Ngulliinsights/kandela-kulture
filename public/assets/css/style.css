@@ -86,6 +86,8 @@ a:focus-visible,.bt:focus-visible,button:focus-visible,[tabindex]:focus-visible,
 /* Inline links in prose: animated underline */
 .bl p a,.bl li a,.page p a,.fm p a,.hero p a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:1px;transition:background-size var(--t2) var(--eo),color var(--t2)}
 .bl p a:hover,.bl li a:hover,.page p a:hover,.fm p a:hover,.hero p a:hover{background-size:100% 2px;color:var(--lb)}
+.hero .m14 a.hero-gatherings{background:none;color:var(--lb);text-decoration:none}
+.hero .m14 a.hero-gatherings:hover{color:var(--tx)}
 /* 4 · HEADER & MENU -------------------------------------------------------- */
 .sk{position:absolute;left:-999px;top:8px;background:var(--bt);color:var(--bf);padding:10px 14px;border-radius:8px;z-index:99}
 .sk:focus{left:8px}
